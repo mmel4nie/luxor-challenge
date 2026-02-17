@@ -1,36 +1,54 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Running the Bidding System
 
-## Getting Started
+## Setting up the Prisma db
 
-First, run the development server:
+1. edit .env file
+`
+DATABASE_URL="postgresql://USERNAME:PASSWORD@localhost:5432/luxor?schema=public"
+`
 
-```bash
+2. Create db
+`
+createdb -U USERNAME luxor
+`
+
+3. Run Prisma migrations
+`
+npx prisma migrate dev --name init
+`
+
+4. Install Faker
+`
+npm install @faker-js/faker
+`
+
+5. populate db with seed data
+`
+npx prisma db seed
+`
+
+6. Access the db visually
+`
+npx prisma studio
+`
+
+## Running the web-app
+`
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+`
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+# Questions to think about after completion
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. How would you monitor the application to ensure it is running smoothly?
+- I would track different performance metrics like response times, CPU and memory usage, and uptime/downtime.
+- I would also track the backend (API and database calls) to make sure responses are not too slow, check if there are any issues with database operations, and check if there are any failed API calls.
+- Something I would also do is simulate load testing where many users would be placing bids or editing their collections all at once to see if the system is able to handle that amount of traffic.
 
-## Learn More
+2. How would you address scalability and performance?
+- I would address optimization, specifically with the database. I could add indexing to speed up querying and sorting performance.
+- I would also address what is loaded on the page. Instead of loading all of the collections at once, I could implement lazy loading so that the collections that would appear off-screen would not load until a user scrolls to them.
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+3. Trade-offs you had to choose when doing this challenge (the things you would do different with more time and resources)
+- I focused more on functionality than UX. Since I am applying for a software engineer role, I felt that spending more of my time on the technical coding portion would better showcase my skills than working out the visual design of the app. If I had more time, I would have invested more time into developing the UX, such as researching other bidding systems and conducting user research to see what real users would find more intuitive in an app like this. I would also create a modal for the createing and editing collections so that it is not just a prompt from the browser page.
+- I also did not have enough time to complete all of the required functionality for the app. Since the user authentication portion was said to be optional, I decided to focus my time on assuming the current user was the owner of all of the collections so the options to click on were to edit/delete a collection and accept/reject a bid. If I had more time, I would have created a user authentication system and updated the schema to keep track of who owns what collection to adjust the UI so that owners of collections have edit access to them while for the ones they don't own, they are able to place bids (POST bid API endpoint) and edit/cancel their bids (PUT and DELETE bid API endpoints).

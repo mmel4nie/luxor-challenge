@@ -1,0 +1,48 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+
+// Schema
+model User {
+  id String @id @default(uuid())
+  name String
+  email String
+  bids Bid[]
+}
+
+model Collection {
+  id String @id @default(uuid())
+  name String
+  descriptions String
+  stocks Int
+  price Float
+  bids Bid[]
+}
+
+model Bid {
+  id String @id @default(uuid())
+  collection Collection @relation(fields: [collection_id], references: [id])
+  collection_id String
+  price Float
+  user User @relation(fields: [user_id], references: [id])
+  user_id String
+  status BidStatus @default(PENDING)
+}
+
+enum BidStatus {
+  PENDING
+  ACCEPTED
+  REJECTED
+}
